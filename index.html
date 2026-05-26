@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ultimate Mouse Guide | Low Input Lag для CS2 и шутеров</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0B0D15;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #EDF2FF;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* полоса прокрутки */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #151B2B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E4A9E;
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* хедер с акцентом */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .hero-badge {
+            background: rgba(46, 125, 255, 0.2);
+            border: 1px solid rgba(46, 125, 255, 0.5);
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #9BB6FF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #9AA5C6;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* сетка карточек */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: rgba(18, 22, 38, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid #242B44;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            transition: all 0.2s;
+        }
+        .card:hover {
+            border-color: #3E4A70;
+            background: rgba(22, 28, 48, 0.8);
+        }
+        .card h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.6rem;
+            color: #CDDCFF;
+        }
+        .icon-em {
+            font-size: 1.8rem;
+        }
+
+        .step-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 0.9rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+        .step-list {
+            counter-reset: step-counter;
+        }
+        .step-list li::before {
+            content: counter(step-counter);
+            background: #2E7DFF;
+            width: 24px;
+            height: 24px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .code-block {
+            background: #060912;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.8rem;
+            border-left: 4px solid #2E7DFF;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .cmd-note {
+            background: #0F1428;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1rem;
+            border-left: 3px solid #FFB347;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0C1020;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #222842;
+        }
+        th {
+            background: #131A30;
+            font-weight: 600;
+            color: #B2C4FF;
+        }
+
+        .btn-copy {
+            background: #1F2642;
+            border: none;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #D3E0FF;
+            cursor: pointer;
+            transition: 0.1s;
+            margin-top: 0.5rem;
+        }
+        .btn-copy:hover {
+            background: #2C3A66;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #1E243E;
+            font-size: 0.75rem;
+            color: #6A7192;
+        }
+
+        @media (max-width: 680px) {
+            .container { padding: 1.2rem; }
+            h1 { font-size: 2rem; }
+            .card { padding: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="hero-badge">🎯 PRO-LEVEL | LOW INPUT LAG</div>
+        <h1>Настройка мыши для CS2<br>и шутеров</h1>
+        <p>Убираем задержку, ускорение и сглаживание. Максимальная точность и отклик — без лишних вопросов.</p>
+    </div>
+
+    <!-- карточки: основные разделы -->
+    <div class="grid-2">
+        <div class="card">
+            <h2><span class="icon-em">🖱️</span> 1. Системные настройки</h2>
+            <ul class="step-list">
+                <li>Отключить «Ускорение указателя» (Параметры мыши → Дополнительно → отключить «Повышение точности указателя»).</li>
+                <li>Скорость указателя: 6/11 (шестой деление).</li>
+                <li>В параметрах Windows: отключить прокрутку неактивных окон.</li>
+                <li>Отключить залипание клавиш и фильтрацию ввода (Центр специальных возможностей).</li>
+            </ul>
+            <div class="cmd-note">
+                ⚡ <strong>Быстрая проверка:</strong> зажмите Win+R → main.cpl → вкладка «Параметры указателя» → уберите галочку.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon-em">🧠</span> 2. Реестр + RAW Input</h2>
+            <ul class="step-list">
+                <li>Отключить сглаживание мыши в реестре.</li>
+                <li>Отключить прогнозирование движений (SmoothMouseXCurve).</li>
+                <li>Включить <strong>RAW Input</strong> в CS2 (Настройки → Мышь → «Ввод без обработки» → Включено).</li>
+                <li>Отключить вертикальную синхронизацию и максимальную частоту кадров (fps_max 0).</li>
+            </ul>
+            <div class="code-block" id="reg-script">
+Windows Registry Editor Version 5.00
+[HKEY_CURRENT_USER\Control Panel\Mouse]
+"SmoothMouseXCurve"=hex:00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+"SmoothMouseYCurve"=hex:00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+            </div>
+            <button class="btn-copy" onclick="copyToClipboard('Windows Registry Editor Version 5.00\n\n[HKEY_CURRENT_USER\\Control Panel\\Mouse]\n"SmoothMouseXCurve"=hex:00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00\n"SmoothMouseYCurve"=hex:00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00')">📋 Скопировать .reg файл</button>
+        </div>
+    </div>
+
+    <!-- второй ряд: частота опроса, задержка -->
+    <div class="grid-2">
+        <div class="card">
+            <h2><span class="icon-em">⚡</span> 3. Частота опроса (Polling Rate)</h2>
+            <ul class="step-list">
+                <li>Установите 1000 Гц (1 мс) в драйвере мыши (Logitech G Hub, Razer Synapse, или сторонние утилиты).</li>
+                <li>Если мышь поддерживает 2000–4000 Гц — используйте, но нагрузка на CPU выше.</li>
+                <li>Проверить текущую частоту: онлайн-тест <strong>«Polling Rate Tester»</strong>.</li>
+                <li>Для старых мышей: убедитесь что USB-порт 2.0/3.0, без переходников.</li>
+            </ul>
+            <div class="cmd-note">
+                💡 <strong>Совет:</strong> На ноутбуках отключите энергосбережение для USB-порта (Диспетчер устройств → Корневой USB-концентратор → Свойства → Управление электропитанием: отключить разрешение отключения).
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon-em">🎮</span> 4. CS2: настройки и консоль</h2>
+            <div class="code-block" id="cs2-mouse-cmds">
+// Отключить ускорение и сглаживание мыши в CS2
+m_rawinput 1;
+m_customaccel 0;
+m_mousespeed 0;
+m_mouseaccel1 0;
+m_mouseaccel2 0;
+cl_mouselook 1;
+// Дополнительно для стабильного тикрейта
+rate 786432;
+cl_cmdrate 128;
+cl_updaterate 128;
+            </div>
+            <button class="btn-copy" onclick="copyToClipboard('m_rawinput 1;\nm_customaccel 0;\nm_mousespeed 0;\nm_mouseaccel1 0;\nm_mouseaccel2 0;\ncl_mouselook 1;\nrate 786432;\ncl_cmdrate 128;\ncl_updaterate 128;')">📋 Скопировать консольные команды</button>
+            <p style="margin-top: 0.8rem; font-size:0.9rem;">→ Вставьте в консоль CS2 (` или ~). Настройки сохранятся навсегда через autoexec.cfg.</p>
+        </div>
+    </div>
+
+    <!-- Третий блок: ЭНЕРГОСБЕРЕЖЕНИЕ + DPI + утилиты -->
+    <div class="card">
+        <h2><span class="icon-em">🔧</span> 5. Продвинутые твики (низкий input lag)</h2>
+        <div class="grid-2" style="margin-top: 0;">
+            <div>
+                <h3>🖥️ Отключение FullScreen Optimizations</h3>
+                <ul style="margin-left: 1.2rem;">
+                    <li>Найдите cs2.exe (Steam/steamapps/common/Counter-Strike Global Offensive/game/bin/win64).</li>
+                    <li>ПКМ → Свойства → Совместимость → «Отключить оптимизацию полноэкранного режима» ✅.</li>
+                    <li>«Запускать эту программу от имени администратора» — по желанию.</li>
+                </ul>
+                <h3 style="margin-top: 1rem;">🎚️ DPI и чувствительность</h3>
+                <ul>
+                    <li>Рекомендуемый диапазон eDPI (CS2): 600–1200 (DPI × sens).</li>
+                    <li>Пример: 800 DPI, sens 1.2 = 960 eDPI.</li>
+                    <li>Избегайте ускорения в драйверах мыши (Enhance Pointer Precision — выкл.).</li>
+                </ul>
+            </div>
+            <div>
+                <h3>📊 Таблица оптимальных настроек</h3>
+                <table>
+                    <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+                    <tbody>
+                        <tr><td>Ускорение мыши Windows</td><td>Выключено (6/11)</td></tr>
+                        <tr><td>RAW Input (CS2)</td><td>Включено (m_rawinput 1)</td></tr>
+                        <tr><td>Polling Rate</td><td>1000 Гц (1 мс)</td></tr>
+                        <tr><td>Режим совместимости</td><td>Отключить оптимизацию</td></tr>
+                        <tr><td>MarkC Mouse Fix</td><td>По желанию (исправление ускорения)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><span class="icon-em">⚙️</span> 6. MarkC Mouse Fix + полезные утилиты</h2>
+        <ul class="step-list">
+            <li><strong>MarkC Mouse Fix</strong> — полностью удаляет ускорение мыши в Windows (работает на всех версиях).</li>
+            <li><strong>TimerResolution</strong> — снижение системной задержки (установите 0.5 мс).</li>
+            <li><strong>RawAccel (опционально)</strong> — продвинутая настройка ускорения для профессиональных игроков (только если вы понимаете риски).</li>
+            <li>После всех изменений — перезагрузить ПК.</li>
+        </ul>
+        <div class="cmd-note">
+            ✅ <strong>Проверка Input Lag:</strong> используйте онлайн-утилиту «Human Benchmark» или тест на задержку мыши. Но главное — ощущения в игре.
+        </div>
+    </div>
+
+    <!-- FAQ без лишних ответов, чтобы клиент не писал в поддержку -->
+    <div class="card">
+        <h2><span class="icon-em">📌</span> Быстрый чек-лист (100% готово)</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem;">
+            <span style="background:#1D253E; padding: 0.3rem 1rem; border-radius: 40px;">✅ Ускорение мыши выкл</span>
+            <span style="background:#1D253E; padding: 0.3rem 1rem; border-radius: 40px;">✅ 1000 Гц в драйвере</span>
+            <span style="background:#1D253E; padding: 0.3rem 1rem; border-radius: 40px;">✅ m_rawinput 1</span>
+            <span style="background:#1D253E; padding: 0.3rem 1rem; border-radius: 40px;">✅ Отключена оптимизация FSO</span>
+            <span style="background:#1D253E; padding: 0.3rem 1rem; border-radius: 40px;">✅ .reg твик сглаживания</span>
+            <span style="background:#1D253E; padding: 0.3rem 1rem; border-radius: 40px;">✅ USB-энергосбережение off</span>
+        </div>
+        <p style="margin-top: 1.2rem;">🔁 <strong>Важно:</strong> После применения реестра и настроек — перезагрузка. Всё просто: следуйте инструкции, и вы получите минимальный инпут-лаг без дополнительных вопросов.</p>
+    </div>
+
+    <footer>
+        🎯 Гайд по настройке мыши для CS2 | Low Input Lag | Абсолютный отклик — для Windows 10/11<br>
+        Любые повторные вопросы? Перечитайте разделы — здесь ответы на 99% ситуаций.
+    </footer>
+</div>
+
+<script>
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            const toast = document.createElement('div');
+            toast.innerText = '✅ Скопировано!';
+            toast.style.position = 'fixed';
+            toast.style.bottom = '25px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = '#1A2344';
+            toast.style.color = '#D6E6FF';
+            toast.style.padding = '8px 20px';
+            toast.style.borderRadius = '50px';
+            toast.style.fontSize = '0.8rem';
+            toast.style.fontWeight = '500';
+            toast.style.zIndex = '9999';
+            toast.style.border = '1px solid #2E7DFF';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 1600);
+        });
+    }
+</script>
+</body>
+</html>
